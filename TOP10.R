@@ -1,4 +1,4 @@
-top_clients <- read.csv("C:/Users/hamal/Desktop/DataWH/10_premiers_Client.csv", sep=",", header=TRUE)
+top_clients <- read.csv("10_premiers_Client.csv", sep=",", header=TRUE)
 
 
 

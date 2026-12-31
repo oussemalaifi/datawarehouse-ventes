@@ -1,0 +1,31 @@
+%%mocodo
+:
+CLIENT: CodeCli, Societe, Contact, Fonction, Adresse, Ville, Region, CodePostal, Pays, Tel, Fax
+:::
+COMMANDE: NoCom, DateCom, DateObjLiv, DateEnv, Port, Destinataire, AdrLiv, VilleLiv, RegionLiv, CodePostalLiv, PaysLiv, #CodeCli > CLIENT > CodeCli, #NoEmp > EMPLOYE > NoEmp, #NoMess > MESSAGER > NoMess
+:
+Contenir: #NoCom 1 > COMMANDE > NoCom, _#NoCom 2 > DETAIL_COMMANDE > NoCom
+:
+DETAIL_COMMANDE: NoCom, RefProd, PrixUnit, Qte, Remise
+:
+
+
+:::
+PRODUIT: RefProd, NomProd, QteParUnit, PrixUnit, UnitesStock, UnitesCom, NiveauReap, Indisponible, #CodeCateg > CATEGORIE > CodeCateg, #NoFour > FOURNISSEUR > NoFour
+:
+Composer: #RefProd > PRODUIT > RefProd, _#NoCom > DETAIL_COMMANDE > NoCom
+:::::
+
+
+:
+CATEGORIE: CodeCateg, NomCateg, Description
+:::
+FOURNISSEUR: NoFour, Societe, Contact, Fonction, Adresse, Ville, Region, CodePostal, Pays, Tel, Fax, PageAccueil
+:::::
+
+
+:
+EMPLOYE: NoEmp, Nom, Prenom, Fonction, TitreCourtoisie, DateNaissance, DateEmbauche, Adresse, Ville, Region, CodePostal, Pays, TelDom, Extension, RendCompteA
+:::
+MESSAGER: NoMess, NomMess, Tel
+:::::

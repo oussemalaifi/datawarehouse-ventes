@@ -1,0 +1,24 @@
+CLIENT :CodeCli, Societe, Contact, Fonction, Adresse, Ville, Region, CodePostal, Pays, Tel, Fax
+Commander,1N CLIENT, 11 COMMANDE 
+COMMANDE :NoCom, DateCom, DateObjLiv, DateEnv, Port, Destinataire, AdrLiv, VilleLiv, RegionLiv, CodePostalLiv, PaysLiv
+Contenir, 1N COMMANDE, 1N DETAIL_COMMANDE
+DETAIL_COMMANDE: NoCom, RefProd, PrixUnit, Qte, Remise
+
+
+
+
+
+
+
+PRODUIT :RefProd, NomProd, QteParUnit, PrixUnit, UnitesStock, UnitesCom, NiveauReap, Indisponible
+Composer, 1N PRODUIT, 1N DETAIL_COMMANDE
+
+CATEGORIE :CodeCateg, NomCateg, Description
+Classer, 1N CATEGORIE, 11 PRODUIT
+FOURNISSEUR :NoFour, Societe, Contact, Fonction, Adresse, Ville, Region, CodePostal, Pays, Tel, Fax, PageAccueil
+Fournir, 1N FOURNISSEUR, 11 PRODUIT
+
+EMPLOYE :NoEmp, Nom, Prenom, Fonction, TitreCourtoisie, DateNaissance, DateEmbauche, Adresse, Ville, Region, CodePostal, Pays, TelDom, Extension, RendCompteA
+Traiter, 1N EMPLOYE, 11 COMMANDE
+MESSAGER :NoMess, NomMess, Tel
+Livrer, 1N MESSAGER, 11 COMMANDE
